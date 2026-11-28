@@ -39,7 +39,7 @@ def run(drive_base):
         # Lift the left arm until it stalls, to set up for Biocentric Architecture.
         attachment_left.run_until_stalled(-170, then=Stop.HOLD, duty_limit=20)#Originally 20
         attachment_left.reset_angle(0)
-        attachment_left.run_angle(60, 40, then=Stop.HOLD, wait=False)
+        attachment_left.run_angle(60, 38, then=Stop.HOLD, wait=False)
 
         # Turn to keep aligning with Exploding Seeds.
         drive_base.turn(45)
@@ -75,7 +75,7 @@ def run(drive_base):
    
         drive_base.straight(70) # was 120
         drive_base.turn(-10)
-        drive_base.straight(50)
+        drive_base.straight(40)
         attachment_left.run_target(45,60)
         drive_base.straight(50)
 
@@ -94,7 +94,7 @@ def run(drive_base):
         # drive_base.straight(200)
         # drive_base.arc(-75, 45)
         # drive_base.straight(25)
-        attachment_right.run_angle(speed=100, rotation_angle=-30) # speed was 10
+        attachment_right.run_angle(speed=100, rotation_angle=-35) # speed was 10
         # attachment_left.run_target(45,40)
 
         #heading to the base
