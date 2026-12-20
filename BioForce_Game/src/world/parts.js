@@ -12,12 +12,13 @@ function wedgeGeometry() {
     -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, // bottom
     -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, // top edge at back
   ];
+  // counter-clockwise seen from outside, so every face points outward (three.js front faces)
   const faces = [
-    [0, 2, 1], [0, 3, 2],           // bottom
-    [3, 4, 5], [3, 5, 2],           // back (+Z)
-    [0, 1, 5], [0, 5, 4],           // slope
-    [0, 4, 3],                      // left side
-    [1, 2, 5],                      // right side
+    [0, 1, 2], [0, 2, 3],           // bottom (faces down)
+    [3, 5, 4], [3, 2, 5],           // back (+Z)
+    [0, 5, 1], [0, 4, 5],           // slope (faces up and toward -Z)
+    [0, 3, 4],                      // left side (-X)
+    [1, 5, 2],                      // right side (+X)
   ];
   const pos = [];
   for (const f of faces) for (const i of f) pos.push(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]);

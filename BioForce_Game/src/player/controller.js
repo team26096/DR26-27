@@ -6,6 +6,8 @@ export const ROBLOX = { walkSpeed: 16, sprintSpeed: 26, jumpHeight: 7.2, gravity
 
 const tmpBox = new THREE.Box3(), tmpMat = new THREE.Matrix4(), tmpInv = new THREE.Matrix4(), tmpSeg = new THREE.Line3();
 const localSeg = new THREE.Line3(), localBox = new THREE.Box3(), pushDir = new THREE.Vector3(), sphere = new THREE.Sphere();
+const stepRay = new THREE.Raycaster(), stepDir = new THREE.Vector3(), stepFrom = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);
+stepRay.firstHitOnly = true;
 const triPoint = new THREE.Vector3(), capPoint = new THREE.Vector3(), delta = new THREE.Vector3(), before = new THREE.Vector3();
 
 export class Controller {
@@ -64,6 +66,7 @@ export class Controller {
     this.velocity.x += (ax - this.velocity.x) * k;
     this.velocity.z += (az - this.velocity.z) * k;
     if (jump && this.grounded) { this.velocity.y = Math.sqrt(2 * this.cfg.gravity * this.cfg.jumpHeight); this.grounded = false; }
+    else if (this.grounded && ax * ax + az * az > 1) this.stepUp(ax, az);
 
     const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
     const h = dt / steps;
@@ -130,6 +133,27 @@ export class Controller {
       const into = this.velocity.dot(n);
       if (into < 0) this.velocity.addScaledVector(n, -into);
     }
+  }
+
+  // An R15 Humanoid walks straight up a ledge lower than its hips: the legs don't collide, and the
+  // LowerTorso and HumanoidRootPart bottoms sit 2 studs above the feet, so the floor sensor finds
+  // the higher floor and lifts the body. Probe just past the capsule's front for such a ledge top.
+  stepUp(ax, az) {
+    const r = this.r, max = this.cfg.stepHeight ?? 1.9;
+    const d = stepDir.set(ax, 0, az).normalize();
+    stepRay.far = max;
+    stepRay.set(stepFrom.copy(this.position).addScaledVector(d, r + 0.15).setY(this.position.y + max + 0.02), down);
+    const hit = stepRay.intersectObject(this.collider, false)[0];
+    if (!hit || !hit.face) return;
+    const rise = hit.point.y - this.position.y;
+    if (rise < 0.05 || rise > max) return;
+    if (hit.face.normal.y < 0.7) return;                     // a slope or a wall side, not a floor
+    // something higher right above the ledge (a wall with a lip): not a step
+    stepRay.far = r + 0.3;
+    stepRay.set(stepFrom.copy(this.position).setY(hit.point.y + 0.3), d);
+    if (stepRay.intersectObject(this.collider, false)[0]) return;
+    this.position.y = hit.point.y + 0.01;
+    if (this.velocity.y < 0) this.velocity.y = 0;
   }
 
   // Roblox AutoJump (touch players): jump when walking into a ledge you could clear.

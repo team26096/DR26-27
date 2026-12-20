@@ -452,6 +452,7 @@ export class GameMenu {
       pop.appendChild(body);
       let done = false;
       const close = () => { if (done) return; done = true; pop.remove(); };
+      this.ratePop?.remove(); this.ratePop = pop;              // a new one replaces an old one, as in Roblox
       const row = this.starRow(44, 0, n => {
         if (pop.sent) return; pop.sent = true;
         const r = Save.get('levelRatings', {}); r[levelName] = n; Save.set('levelRatings', r);

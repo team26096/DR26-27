@@ -257,20 +257,30 @@ export class Hub {
     document.body.appendChild(gui);
     this.buildIntro();
     this.buildChallenge();
-    addEventListener('resize', () => this.fit());
+    addEventListener('resize', () => { this.fit(); setTimeout(() => this.fit(), 60); });   // after the dock re-lays itself out
   }
 
+  // Place the portal grid in the free space beside the left dock or below it, whichever lets it be bigger.
+  // this.avoid() gives the dock's screen box (set by main.js).
   fit() {
-    const w = innerWidth, h = innerHeight;
-    const narrow = w < 760 && h > w;
-    this.portals.style.gridTemplateColumns = narrow ? 'repeat(2,1fr)' : 'repeat(4,1fr)';
-    const gw = narrow ? 2 * 220 + 18 : 4 * 220 + 3 * 18, gh = narrow ? 2 * 200 + 18 : 200;
-    const s = Math.min(1.1, (w - (narrow ? 40 : 360)) / gw, (h - 210) / gh);
-    this.portals.style.transform = `translate(-50%,-50%) scale(${Math.max(s, 0.3)})`;
-    this.portals.style.left = narrow ? '50%' : `calc(50% + ${Math.min(90, w * 0.07)}px)`;
+    const w = innerWidth, h = innerHeight, top = 112, pad = 12;
+    const d = this.avoid?.();
+    const regions = [[d ? d.right + pad : pad, top], [pad, d ? Math.max(top, d.bottom + pad) : top]];
+    let best = null;
+    for (const cols of [4, 2]) {
+      const gw = cols === 4 ? 4 * 220 + 3 * 18 : 2 * 220 + 18, gh = cols === 4 ? 200 : 2 * 200 + 18;
+      for (const [x0, y0] of regions) {
+        const s = Math.min(1.1, (w - pad - x0) / gw, (h - pad - y0) / gh);
+        if (!best || s > best.s + 0.02) best = { s, cols, cx: (x0 + w - pad) / 2, cy: (y0 + h - pad) / 2 };
+      }
+    }
+    this.portals.style.gridTemplateColumns = `repeat(${best.cols},1fr)`;
+    this.portals.style.left = best.cx + 'px';
+    this.portals.style.top = best.cy + 'px';
+    this.portals.style.transform = `translate(-50%,-50%) scale(${Math.max(best.s, 0.3)})`;
   }
 
-  show() { this.gui.style.display = 'block'; this.fit(); this.closeCards(); }
+  show() { this.gui.style.display = 'block'; this.fit(); setTimeout(() => this.fit(), 60); this.closeCards(); }
   hide() { this.gui.style.display = 'none'; this.closeCards(); }
   closeCards() { this.intro.style.display = 'none'; this.challenge.style.display = 'none'; this.portals.style.visibility = 'visible'; this.onOpen?.(false); }
 

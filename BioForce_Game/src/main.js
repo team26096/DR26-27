@@ -93,6 +93,7 @@ quality.onAutoDrop = () => run.hud.toast('⚙️ Low detail on', 'For smoother p
 let mode = 'splash';
 const tutorial = new Tutorial();
 const hub = new Hub({ content, progress: { hasPassed: d => Progress.hasPassed(d), stars: () => Progress.stars() }, onStart: name => startCourse(name), onOpen: on => { hubCard = on; } });
+hub.avoid = () => { try { return menu.dock.style.display === 'none' ? null : menu.dock.getBoundingClientRect(); } catch { return null; } };
 let hubCard = false;
 
 // Lessons met this visit (StageLearningScript's LESSONS tile cycles through them)
@@ -262,11 +263,12 @@ renderer.setAnimationLoop(t => {
   powerUps.update(mode !== 'course' || menu.hiddenGui);
   smoke.update(dt, camera.position);
   look.render(scene, camera);
+  billboards.hidden = mode === 'hub';   // the hub cards cover the city: no course signs peeking through
   billboards.update();
   if (mode === 'course') run.yardPrompts.separate();
   // the dock hides while the briefing, a lesson, the quiz, the tutorial or a hub card is open
   const busy = mode === 'course' ? (run.lesson.open || run.briefing.open || run.quiz.open || tutorial.isOpen) : (tutorial.isOpen || hubCard);
-  if (busy !== busyWas) { busyWas = busy; menu.setHidden(busy); }
+  if (busy !== busyWas) { busyWas = busy; menu.setHidden(busy); if (mode === 'hub') hub.fit(); }
   frames++;
   if (t - fpsT > 500) { fps = Math.round(frames * 1000 / (t - fpsT)); frames = 0; fpsT = t; }
   quality.tick(dt, fps);

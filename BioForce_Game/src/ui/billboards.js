@@ -36,7 +36,7 @@ export class Billboards {
     for (const it of this.items) {
       const dist = cam.position.distanceTo(it.pos);
       v.copy(it.pos).project(cam);
-      const show = it.visible && dist <= it.maxDistance && v.z < 1 && Math.abs(v.x) < 1.3 && Math.abs(v.y) < 1.3;
+      const show = !this.hidden && it.visible && dist <= it.maxDistance && v.z < 1 && Math.abs(v.x) < 1.3 && Math.abs(v.y) < 1.3;
       if (!show) { if (it.el.style.display !== 'none') it.el.style.display = 'none'; continue; }
       if (it.el.style.display === 'none') it.el.style.display = it.display;
       const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;

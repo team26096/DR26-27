@@ -12,10 +12,11 @@ export class Hud {
     this.root = div('position:fixed;inset:0;pointer-events:none;z-index:10');
     document.body.appendChild(this.root);
     this.level = div(`position:absolute;left:50%;top:64px;transform:translateX(-50%);width:310px;max-width:calc(100vw - 24px);height:40px;
-      display:flex;align-items:center;justify-content:center;border-radius:20px;background:rgba(20,30,40,.75);
-      border:2.5px solid rgb(110,230,150);box-sizing:border-box;color:#fff;font:20px ${FONT};white-space:nowrap;overflow:hidden;
+      display:block;line-height:35px;text-align:center;border-radius:20px;background:rgba(20,30,40,.75);
+      border:2.5px solid rgb(110,230,150);box-sizing:border-box;color:#fff;font:700 18px 'Gotham','Montserrat',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;
       text-shadow:0 0 2px rgba(10,20,30,.7)`);
     this.root.appendChild(this.level);
+    new ResizeObserver(() => this.fitLevel()).observe(this.level);   // shown again, or the window resized
     this.balance = div(`position:absolute;left:16px;top:12px;width:152px;height:44px;border-radius:12px;background:rgb(24,44,58);
       border:3px solid rgb(255,200,60);box-sizing:border-box;display:flex;align-items:center;gap:6px;padding-left:8px;color:#fff;
       font:24px ${FONT};-webkit-text-stroke:1px rgb(18,32,40)`, '<span>🍃</span><span id="bf-leaves">0</span>');
@@ -29,7 +30,15 @@ export class Hud {
     this.prompt = new Prompt(billboards);
   }
 
-  setLevel(difficulty, stage) { this.level.textContent = `🏙 Modern City · ${difficulty} · Stage ${stage}/5`; }
+  setLevel(difficulty, stage) {
+    const el = this.level; el.textContent = `🏙 Modern City · ${difficulty} · Stage ${stage}/5`;
+    // the web fonts run wider than Roblox's GothamBold 18: shrink a little so the stage number always shows
+    requestAnimationFrame(() => this.fitLevel());
+  }
+  fitLevel() {
+    const el = this.level; el.style.fontSize = '18px';
+    for (let px = 17; px >= 13 && el.scrollWidth > el.clientWidth; px--) el.style.fontSize = px + 'px';
+  }
   setLeaves(n) { this.balance.querySelector('#bf-leaves').textContent = String(n); }
 
   toast(title, sub = '') {
@@ -93,7 +102,8 @@ export class Prompt {
     this.el.querySelector('.obj').textContent = info.object;
     this.el.querySelector('.act').textContent = info.action;
     const id = info.id ?? info.object + '|' + info.action;
-    if (id !== this.shownId) { this.shownId = id; this.done = false; }   // a different prompt took this one's place
+    // a different prompt took this one's place: like Roblox, the hold ends and the new prompt needs a new press
+    if (id !== this.shownId) { this.shownId = id; this.done = false; this.held = false; }
     const p = this.held && !this.done ? (info.hold > 0 ? Math.min(1, (now - this.start) / info.hold) : 1) : 0;
     this.el.querySelector('.ring').setAttribute('stroke-dashoffset', String(119.4 * (1 - p)));
     if (p >= 1) { this.done = true; (info.onTrigger || this.onTrigger)?.(); }
