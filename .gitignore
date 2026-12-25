@@ -9,7 +9,7 @@ tools/*
 !tools/run_logged.py
 !tools/ide/
 # CHANGE (Nov 9): the logs folder is never added to git with the code.
-# tools/run_logged.py uploads new log files to the logs folder on GitHub by
+# tools/run_logged.py uploads new log files to the run-logs branch on GitHub by
 # itself, without touching the code or any other files.
 logs/
 BioForce_Game/

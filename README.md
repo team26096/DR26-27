@@ -4,7 +4,9 @@ Darth Rappers FLL 26-27 Source Code
 ## Run logs
 
 The "Run on LEGO Brick" button in VS Code also saves everything the program
-prints in a log file in `logs/`, and uploads it to the `logs` folder on GitHub.
+prints in a log file in `logs/`, and uploads it to the `run-logs` branch on
+GitHub. That branch has only logs, so `git pull` on `main` doesn't bring them
+down. To see them, pick the `run-logs` branch on the GitHub website.
 
 - Open this folder itself in VS Code (File > Open Folder).
 - After pulling this for the first time, close the "Pybricks" terminal once
