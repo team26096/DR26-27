@@ -12,3 +12,4 @@ tools/*
 # tools/run_logged.py uploads new log files to the logs folder on GitHub by
 # itself, without touching the code or any other files.
 logs/
+BioForce_Game/
