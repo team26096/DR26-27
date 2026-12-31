@@ -16,7 +16,10 @@ def run(drive_base):
 
         # Attachment motors setup
         attachment_right = Motor(Port.C, gears=[[12,20],[12,20]])
-        attachment_left = Motor(Port.B, gears=[[12,20]])
+        attachment_left = Motor(Port.B, gears=[[12,20], [12,36]])
+        # Speed up faster, so the 45 degree flick is quick. The 5:1 gears limit the
+        # arm to about 200 deg/s. Set here because the motor must not be moving.
+        #attachment_left.control.limits(acceleration=2000)
 
         # Loaded here, not at the top, because config.py loads this file first.
         from config import START, FINISH
@@ -34,7 +37,7 @@ def run(drive_base):
 
         drive_base.reset()
 
-        attachment_left.run_until_stalled(-120, then=Stop.HOLD, duty_limit=20)#Originally 20
+        #attachment_left.run_until_stalled(-120, then=Stop.HOLD, duty_limit=20)#Originally 20
 
 
         # attachment_left.run_angle(speed=600, rotation_angle=-67.5, wait=False) 
@@ -54,13 +57,12 @@ def run(drive_base):
 
         drive_base.straight(70)
 
-
         attachment_right.run_angle(speed=600, rotation_angle=80, then=Stop.HOLD)
         attachment_right.run_angle(speed=600, rotation_angle=-80, then=Stop.HOLD) 
 
-
-
-        attachment_left.run_angle(speed=600, rotation_angle=45, wait=False) 
+        #attachment_left.run_angle(speed=600, rotation_angle=45, wait=False) 
+        attachment_left.run_angle(speed=600, rotation_angle=-45, wait=True) 
+                
         drive_base.straight(70, wait=False) 
         timer = StopWatch()
         while not drive_base.done():
