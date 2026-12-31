@@ -1,0 +1,7 @@
+[15:40:13] Log started 2026-12-31 15:40:13
+[15:40:13] Command: C:\Users\nsrir\AppData\Local\Programs\Python\Python313\Scripts\pybricksdev.EXE run ble --name mickeybricks c:\Work\darth_rappers_2026\test.py
+[15:40:13] ----------------------------------------
+[15:40:14] Searching for mickeybricks...
+[15:40:17] 100%|██████████| 289/289 [00:00<00:00, 6.67kB/s]
+[15:40:18] ----------------------------------------
+[15:40:18] Log ended 2026-12-31 15:40:18 after 0:00:05 (exit code 0)
