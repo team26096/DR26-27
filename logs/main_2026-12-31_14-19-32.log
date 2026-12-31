@@ -1,0 +1,31 @@
+[14:19:32] Log started 2026-12-31 14:19:32
+[14:19:32] Command: C:\Users\nsrir\AppData\Local\Programs\Python\Python313\Scripts\pybricksdev.EXE run ble --name mickeybricks c:\Work\darth_rappers_2026\main.py
+[14:19:32] ----------------------------------------
+[14:19:33] Searching for mickeybricks...
+[14:19:44] 100%|██████████| 14.0k/14.0k [00:06<00:00, 2.09kB/s]
+[14:19:44] ========== ROBOT INFO ==========
+[14:19:44]   Hub name:          mickeybricks
+[14:19:44]   Firmware:          ('primehub', '4.0.1', 'ci-release-101-v4.0.1 on 2026-06-24')
+[14:19:44]   Battery:           85 % (8114 mV)
+[14:19:44]   Max speed:         544 mm/s
+[14:19:44]   Max turn rate:     413 deg/s
+[14:19:44] ================================
+[14:20:52] Angle before arc: -21.6 deg
+[14:20:55] Angle after turn: -0.3 deg
+[14:21:25] 
+[14:21:25] ========== ALL RUNS SO FAR ==========
+[14:21:25]   Run 1:             8.0 s
+[14:21:25]   Transition 1 -> 2: 4.0 s
+[14:21:25]   Run 2:             4.1 s
+[14:21:25]   Transition 2 -> 2: 19.2 s
+[14:21:25]   Run 2 (stopped):   3.1 s
+[14:21:25]   ----------------------------------
+[14:21:25]   Total run time:    15.2 s
+[14:21:25]   Total transition:  23.2 s
+[14:21:25]   Total time:        38.4 s
+[14:21:25]   Not done:          3, 4, 5, 6, 7, 8, 9
+[14:21:25]   Battery:           85 % at start, 85 % now
+[14:21:25] ========================================
+[14:21:25] The program was stopped (SystemExit).
+[14:21:26] ----------------------------------------
+[14:21:26] Log ended 2026-12-31 14:21:26 after 0:01:53 (exit code 0)
